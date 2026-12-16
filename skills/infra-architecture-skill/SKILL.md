@@ -45,4 +45,4 @@ Use `overview` by default. Also accept `detailed`, `network`, `security`, `data-
 - For CloudFormation, Kubernetes, Helm, Compose or Serverless, use [other infrastructure sources](references/infrastructure-sources.md).
 - For security diagrams or requested security reviews, use [security checks](references/security-checks.md).
 
-For worked examples, see the [shared VPC](examples/simple-vpc/expected.md) and [web application](examples/web-application/expected.md). Never import example resources into the target inventory.
+Build the inventory from the selected project alone. Never import illustrative resources from the skill's guides or templates.
