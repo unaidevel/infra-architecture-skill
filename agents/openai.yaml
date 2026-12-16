@@ -1,0 +1,4 @@
+interface:
+  display_name: "Infrastructure Architecture"
+  short_description: "Draw Mermaid diagrams from infrastructure code"
+  default_prompt: "Use $infra-architecture-skill to draw an overview of this project and link the components to their source files."
