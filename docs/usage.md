@@ -4,7 +4,7 @@
 
 ## Try the included VPC
 
-After installing the skill, copy the [sample Terraform file](../examples/simple-vpc/main.tf) into a new folder named `demo/` in your working project. You can also use this repository directly with a personal installation and substitute `examples/simple-vpc` for `demo` below.
+The examples live in this repository and are separate from the installed skill. Open the [sample Terraform file](../examples/simple-vpc/main.tf) on GitHub or in a checkout, then save its contents as `demo/main.tf` in your working project. With a personal installation you can also open this repository and substitute `examples/simple-vpc` for `demo` below.
 
 In **Codex**, enter the following in chat.
 
