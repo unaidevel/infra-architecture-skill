@@ -1,2 +1,13 @@
 .env
 /commits.md
+/tests/validation/node_modules/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.pem
+*.key
+.env.*
+!.env.example
