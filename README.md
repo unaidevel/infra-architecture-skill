@@ -27,7 +27,7 @@ For a network example, open the [shared VPC diagram](examples/simple-vpc/expecte
 
 ## First run
 
-1. **Install once.** Follow the [installation guide](docs/installation.md) for your assistant. There is a manual option and a Skills CLI option.
+1. **Install once.** Follow the [installation guide](docs/installation.md) for your assistant. The Skills CLI discovers the [installable skill](skills/infra-architecture-skill/) in this repository. For a manual install, copy that folder.
 2. **Open your infrastructure project** in the assistant. Enter one of the prompts below in the assistant's chat.
 3. **Open `docs/architecture/ARCHITECTURE.md`** in your project. Use [VS Code, GitHub or Mermaid Live](docs/viewing-diagrams.md) to see the rendered graph.
 
@@ -37,6 +37,10 @@ For a network example, open the [shared VPC diagram](examples/simple-vpc/expecte
 | Claude Code | `/infra-architecture-skill overview` |
 
 For a specific environment, append its path, for example `network environments/prod`. Ask for `all` to generate the [full documentation package](docs/usage.md#full-package). Ask for “inline only” to preview the result without writing files.
+
+## What gets installed
+
+The [skill folder](skills/infra-architecture-skill/) contains [SKILL.md](skills/infra-architecture-skill/SKILL.md), agent metadata, reference guides, report templates and license notices. The [examples](examples/), [user guides](docs/) and [tests](tests/) stay in this repository. You can [try the VPC example](docs/usage.md#try-the-included-vpc) separately.
 
 ## What it reads
 
