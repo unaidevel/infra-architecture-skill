@@ -1,5 +1,22 @@
 # Acceptance scenarios
 
+## Automated checks
+
+The [Validate workflow](../.github/workflows/validate.yml) runs on pushes, pull requests and manual dispatch. It uses read-only repository access. Reproduce its checks from the repository root with Git, Node.js 24, Terraform 1.17.2 and Gitleaks 8.30.1. Use a clean checkout for the secret scan so the input matches CI.
+
+```sh
+gitleaks dir --redact --no-banner .
+npm ci --prefix tests/validation --ignore-scripts --no-audit --no-fund
+npm test --prefix tests/validation
+terraform fmt -check -diff -recursive examples
+```
+
+The [validator](validation/validate.mjs) checks the package contents, metadata, notices, templates, local links, headings, line ranges, example inputs and Mermaid syntax. It includes untracked files unless Git ignores them. CI checks the files present in the checkout. Gitleaks scans that snapshot and the validator also rejects sensitive filenames.
+
+The formatting check parses Terraform syntax without contacting AWS. Provider schema validation, deployment, external link availability and semantic review of diagram claims are outside these automated checks.
+
+## Manual checks
+
 Run these as skill requests against isolated copies of the input files. Keep expected documents out of the input and compare after generation. Use the actual project path in each request. Evaluate facts, edge direction and omissions. Wording and individual colors may vary. Do not initialize Terraform or deploy the fixtures.
 
 ## Installation boundary
