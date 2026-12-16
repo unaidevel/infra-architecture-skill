@@ -68,6 +68,10 @@ The skill reads local configuration. It does not initialize Terraform, deploy re
 
 Review the generated documentation before sharing it. Resource names, network ranges and topology can be sensitive even when credentials are omitted.
 
+## Validate changes
+
+The [validation workflow](.github/workflows/validate.yml) checks pushes and pull requests. See [local checks and acceptance scenarios](tests/scenarios.md) to reproduce the checks or test diagram quality. Development dependencies stay outside the installable skill.
+
 ## License
 
 Original work is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution and the MIT terms covering the original diagram workflow.
