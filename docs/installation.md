@@ -6,13 +6,13 @@ Use **one** installation method. The assistant needs access to the project you w
 
 ## Install from a local copy
 
-Start with a complete checkout or extracted archive of this repository. Open the directory containing [SKILL.md](../SKILL.md), [references](../references/), [assets](../assets/) and [examples](../examples/). If the archive has a wrapper directory, go inside it first.
+The repository and the installable folder share the name `infra-architecture-skill`. In a checkout or extracted archive, the package is the **inner folder** at [skills/infra-architecture-skill/](../skills/infra-architecture-skill/). The [examples](../examples/), docs and tests stay outside the package.
 
 ### Manual installation
 
 1. Choose one destination below. Project paths are relative to the infrastructure project. Personal paths use your home directory (`$HOME` in PowerShell, `~` on macOS and Linux).
-2. Create the destination directory. Copy `SKILL.md`, `references/`, `assets/`, `agents/`, `examples/`, `LICENSE` and `NOTICE` into it, keeping their relative paths. You can also include the README, docs and tests. Leave Git metadata out.
-3. Confirm that `SKILL.md` is directly inside `infra-architecture-skill/`. A second nested copy of the repository folder prevents normal discovery.
+2. Create the destination directory. Copy the **contents** of [skills/infra-architecture-skill/](../skills/infra-architecture-skill/) into it. Keep [SKILL.md](../skills/infra-architecture-skill/SKILL.md), `agents/`, `assets/`, `references/`, `LICENSE` and `NOTICE` together.
+3. Confirm that `SKILL.md` is directly inside the destination. For example, a Codex project install ends at `.agents/skills/infra-architecture-skill/SKILL.md`.
 
 | Assistant | This project | All your local projects |
 |---|---|---|
@@ -23,7 +23,7 @@ The bundled `agents/openai.yaml` supplies display metadata. It stays inside the 
 
 ### Skills CLI from a local checkout
 
-The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/README.md) requires Node.js 22.20 or newer. Open a terminal in your **infrastructure project**. If the skill checkout is next to that project and named `infra-architecture-skill`, run the command for your assistant. Otherwise substitute the actual path to the checkout.
+The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/README.md) requires Node.js 22.20 or newer. Open a terminal in your **infrastructure project**. If the skill checkout is next to that project and named `infra-architecture-skill`, run the command for your assistant. Otherwise substitute the actual path to the checkout. The CLI discovers the package under `skills/` automatically.
 
 **Codex**
 
@@ -41,7 +41,7 @@ Review the source and destination when prompted. The CLI may create `skills-lock
 
 ## Install from GitHub
 
-Use this shortcut when the [GitHub branch](https://github.com/unaidevel/infra-architecture-skill) contains the complete skill, including `assets/templates/` and `examples/`. From the project you want to document, choose the installed assistant when prompted.
+Run this in the project you want to document and choose your assistant when prompted. The CLI discovers the skill in the [GitHub repository](https://github.com/unaidevel/infra-architecture-skill).
 
 ```sh
 npx skills add unaidevel/infra-architecture-skill --project --copy
@@ -58,4 +58,8 @@ Open a new assistant session in the target project. The following are **chat inp
 
 There is no separate initialization command. If the repository contains multiple environments, include the one you want. If you have no infrastructure project yet, try the [guided example](usage.md#try-the-included-vpc).
 
-For updates to a manual or copied installation, refresh the installed files from a trusted checkout. Keep your infrastructure and generated reports outside the skill directory. If you see duplicate entries, check for both a personal and a project installation.
+## Update an existing installation
+
+The skill name, prompts and destination paths are unchanged. If you previously copied the entire repository, back up any local edits and move the old installation outside the assistant's skills directory before installing the new package. This keeps old examples, docs and tests out of the installation. Keep your own infrastructure and generated reports in the working project.
+
+For a manual refresh, copy the contents of the inner package again. For a CLI refresh, repeat the installation command with the updated checkout. If you see duplicate entries, check for both a personal and a project installation.
