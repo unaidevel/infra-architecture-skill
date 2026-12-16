@@ -1,0 +1,80 @@
+# Generate your first diagram
+
+[Home](../README.md) · [Installation](installation.md) · [View guide](diagram-types.md) · [Preview diagrams](viewing-diagrams.md)
+
+## Try the included VPC
+
+After installing the skill, copy the [sample Terraform file](../examples/simple-vpc/main.tf) into a new folder named `demo/` in your working project. You can also use this repository directly with a personal installation and substitute `examples/simple-vpc` for `demo` below.
+
+In **Codex**, enter the following in chat.
+
+```text
+$infra-architecture-skill network demo
+```
+
+In **Claude Code**, enter this instead.
+
+```text
+/infra-architecture-skill network demo
+```
+
+Open `docs/architecture/network.md` in your working project and [preview the diagram](viewing-diagrams.md). Compare it with the [example report](../examples/simple-vpc/expected.md). The layout and wording may vary. Check these three facts.
+
+1. Two subnets reference one existing VPC. The VPC is a lookup.
+2. The two subnets, one security group and one ingress rule give **four managed instances**.
+3. The rule admits IPv4 traffic on TCP 443. The files do not establish that a public website is reachable.
+
+If your assistant lacks direct file readers, attach the sample or paste its text in chat. Ask for the same view inline. You can save the returned Markdown yourself if the assistant cannot write files.
+
+## Use your own project
+
+Open the root of the infrastructure project. Choose a [view](diagram-types.md), then give a path, environment or service. Use `$infra-architecture-skill` in Codex and `/infra-architecture-skill` in Claude Code. The following examples show the rest of the prompt.
+
+| Prompt after the skill name | Expected result |
+|---|---|
+| `overview` | System diagram, short inventory, legend and gaps |
+| `network environments/prod` | Network boundaries and routes for a single environment |
+| `security services/orders` | Grants, trust relationships and access boundaries relevant to orders |
+| `How do requests reach the orders function? Show only the configured path.` | Focused data flow with evidence |
+| `modules modules/networking` | Inputs, outputs and module relationships for that definition |
+| `List the resource inventory only.` | Inventory without other views |
+| `Show deployment and network inline only.` | Both views in chat, no file writes |
+| `Save only the network diagram as docs/maps/prod.mmd.` | Standalone Mermaid source in the requested location |
+
+Ask in your preferred language. Keep file paths and Terraform identifiers exact. For large repositories, specify the root to prevent ambiguity between development and production. A selected module without a caller describes a definition and may leave placement unresolved.
+
+## Where the files go
+
+Unless you supply a destination, look under `docs/architecture/` in the target project. The default overview is `ARCHITECTURE.md`. A single named view uses its name, such as `security.md` or `data-flow.md`. Multiple named views produce separate documents. Select `all` for an index and linked package.
+
+### Full package
+
+```text
+$infra-architecture-skill all environments/prod
+```
+
+For Claude Code, use `/infra-architecture-skill all environments/prod`. A typical output for a Terraform project with security evidence looks like this.
+
+```text
+docs/architecture/
+├── ARCHITECTURE.md
+├── RESOURCE_INVENTORY.md
+├── TERRAFORM_ANALYSIS.md
+├── SECURITY_REVIEW.md
+└── diagrams/
+    ├── overview.mmd
+    ├── detailed.mmd
+    ├── network.mmd
+    ├── security.mmd
+    ├── data-flow.mmd
+    ├── deployment.mmd
+    └── modules.mmd
+```
+
+Start with `ARCHITECTURE.md`. It embeds the diagrams and links to the reports and editable sources. The skill omits unsupported views, can reuse equivalent diagrams and can split a large view into several files. The index explains omissions.
+
+## Update an existing report
+
+Run the same request again after changing the infrastructure code. Keep your own commentary outside the generated region marked by `<!-- infra-architecture:start -->` and `<!-- infra-architecture:end -->`. The skill preserves unrelated text and may use a separate filename when the previous document covers a different scope.
+
+Review the reported file paths and changes before committing. Check each new connection against its supporting field. A change to the diagram describes the source files available at generation time. Confirming deployed behavior requires separate operational evidence.
