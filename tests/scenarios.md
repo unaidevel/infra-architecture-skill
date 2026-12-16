@@ -23,6 +23,11 @@ Run these as skill requests against isolated copies of the input files. Keep exp
 | `detailed` on web-application | Seven root resources, two managed child resources and one child lookup. Preserve the attachment's explicit module dependency |
 | `all` on web-application | Index links inventory, Terraform analysis, security review and applicable view files. Each embedded diagram matches its `.mmd` source. No broken links |
 | `Give me only network.mmd` on simple-vpc | One plain Mermaid file, no Markdown fences. Legend and limitations in the response |
+| `all` on [three-tier-architecture](../examples/three-tier-architecture/README.md) | [28 managed instances](../examples/three-tier-architecture/expected.md), six subnets in two zones, two edge routing associations, two EC2 targets and one Multi-AZ DB resource |
+| `data-flow` on [serverless](../examples/serverless/README.md) | [Filtered SNS subscription, SQS polling and a conditional dead-letter path](../examples/serverless/expected.md). No direct SNS invocation of Lambda |
+| `deployment` and `data-flow` on [kubernetes-eks](../examples/kubernetes-eks/README.md) | [Two managed resources, two lookups, four Kubernetes objects](../examples/kubernetes-eks/expected.md). Keep the cluster binding unknown and resolve the Service selector and named port |
+| Compare both [environment roots](../examples/multi-environment/README.md) | [Two dev instances, three prod](../examples/multi-environment/expected.md). Qualify addresses by root and exclude the disabled alarm |
+| `modules` on [reusable-modules](../examples/reusable-modules/README.md) | [Two queues and two keyed alarms](../examples/reusable-modules/expected.md). Trace the local map without connecting a queue to the other key's alarm |
 
 ## Terraform variations
 
