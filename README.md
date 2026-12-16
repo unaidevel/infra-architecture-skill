@@ -25,6 +25,20 @@ The [listener](examples/web-application/main.tf#L34-L43) forwards requests to a 
 
 For a network example, open the [shared VPC diagram](examples/simple-vpc/expected.md). Both examples are ordinary Markdown files. You can read them on GitHub or press **Ctrl+Shift+V** in a current VS Code window.
 
+## Explore the examples
+
+Each project includes Terraform inputs, a prompt for each assistant and a reference report. Try the prompt before opening the report. These are static analysis exercises and require no cloud credentials.
+
+| Project | Question to explore | Reference |
+|---|---|---|
+| [Shared VPC](examples/simple-vpc/README.md) | Does an open ingress rule prove there is a public website? | [Network](examples/simple-vpc/expected.md) |
+| [Web application](examples/web-application/README.md) | How does an internal ALB reach a Lambda function? | [Requests and access](examples/web-application/expected.md) |
+| [Three-tier storefront](examples/three-tier-architecture/README.md) | Which subnets route to the Internet, and which ports connect the tiers? | [Network, flow and security](examples/three-tier-architecture/expected.md) |
+| [Serverless invoices](examples/serverless/README.md) | Where do failed messages go? | [Delivery and permissions](examples/serverless/expected.md) |
+| [Kubernetes on EKS](examples/kubernetes-eks/README.md) | Can you link a Kubernetes route to a specific cluster? | [Cluster and workload](examples/kubernetes-eks/expected.md) |
+| [Multiple environments](examples/multi-environment/README.md) | Why does only production have an alarm? | [Root comparison](examples/multi-environment/expected.md) |
+| [Reusable modules](examples/reusable-modules/README.md) | Which alarm watches each queue? | [Module bindings](examples/reusable-modules/expected.md) |
+
 ## First run
 
 1. **Install once.** Follow the [installation guide](docs/installation.md) for your assistant. The Skills CLI discovers the [installable skill](skills/infra-architecture-skill/) in this repository. For a manual install, copy that folder.
