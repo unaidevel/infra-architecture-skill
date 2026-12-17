@@ -1,0 +1,23 @@
+{
+  "name": "infra-architecture",
+  "version": "0.1.0",
+  "description": "Draw Mermaid architecture diagrams from infrastructure code with links to the source.",
+  "author": {
+    "name": "unaidevel",
+    "url": "https://github.com/unaidevel"
+  },
+  "homepage": "https://github.com/unaidevel/infra-architecture-skill",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Infrastructure Architecture",
+    "logo": "./assets/icon.svg",
+    "shortDescription": "Draw Mermaid diagrams from infrastructure code",
+    "longDescription": "Trace network paths, access boundaries and module dependencies in local infrastructure files. Generate Mermaid diagrams and Markdown reports with source references.",
+    "developerName": "unaidevel",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Draw an architecture overview of my infrastructure and link each component to its source."
+    ]
+  }
+}
