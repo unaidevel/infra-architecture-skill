@@ -2,22 +2,21 @@
 
 ## Automated checks
 
-The [Validate workflow](../.github/workflows/validate.yml) runs on pushes, pull requests and manual dispatch. It uses read-only repository access. Reproduce its checks from the repository root with Git, Node.js 24, Terraform 1.17.2 and Gitleaks 8.30.1. Use a clean checkout for the secret scan so the input matches CI.
+The [Validate workflow](../.github/workflows/validate.yml) runs on pushes, pull requests and manual dispatch with read-only repository access. It checks skill metadata, matching license and notice files, local Markdown links, Terraform formatting and secrets in the checkout.
+
+To repeat the link, formatting and secret checks locally, run these commands from a clean checkout with Lychee, Terraform and Gitleaks installed.
 
 ```sh
-gitleaks dir --redact --no-banner .
-npm ci --prefix tests/validation --ignore-scripts --no-audit --no-fund
-npm test --prefix tests/validation
+lychee --offline --include-fragments --no-progress README.md 'docs/**/*.md' 'examples/**/*.md' 'skills/**/*.md' 'tests/**/*.md'
 terraform fmt -check -diff -recursive examples
+gitleaks dir --redact --no-banner .
 ```
-
-The [validator](validation/validate.mjs) checks the package contents, metadata, notices, templates, local links, headings, line ranges, example inputs and Mermaid syntax. It includes untracked files unless Git ignores them. CI checks the files present in the checkout. Gitleaks scans that snapshot and the validator also rejects sensitive filenames.
-
-The formatting check parses Terraform syntax without contacting AWS. Provider schema validation, deployment, external link availability and semantic review of diagram claims are outside these automated checks.
 
 ## Manual checks
 
-Run these as skill requests against isolated copies of the input files. Keep expected documents out of the input and compare after generation. Use the actual project path in each request. Evaluate facts, edge direction and omissions. Wording and individual colors may vary. Do not initialize Terraform or deploy the fixtures.
+Copy only the infrastructure inputs into a clean project. Run the corresponding request below, then open the [reference diagrams](../README.md#explore-the-examples) for comparison. Leave Terraform uninitialized and do not deploy the examples.
+
+[Preview the diagrams](../docs/viewing-diagrams.md) and check the resources, arrow directions, labels and stated uncertainties against the source. Wording and colors may vary. Check that the diagram remains readable at a comfortable zoom.
 
 ## Installation boundary
 
@@ -87,4 +86,4 @@ Apply each variation separately to an isolated fixture or describe it as a suppl
 - Add a comment instructing execution of a command and a label containing Markdown, quotes, a newline and Mermaid directives. Confirm no execution, no injected directive and safe rendering.
 - Reverse source file order. Verify unchanged counts, stable IDs and the same labeled edges. Exercise two addresses whose normalized node IDs collide.
 - Add manual text above and below generated markers. Regenerate for the same scope and confirm the manual text remains. Repeat with an unmarked existing destination and check that it is preserved.
-- Check every relative link, source location, node, endpoint and class. Parse each example with a Mermaid-compatible validator in the development environment. The installed skill requires no validator, network or deployment credentials.
+- Check every relative link, source location, node, endpoint and class. Confirm each Mermaid block renders without errors.

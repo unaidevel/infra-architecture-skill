@@ -70,7 +70,7 @@ Review the generated documentation before sharing it. Resource names, network ra
 
 ## Validate changes
 
-The [validation workflow](.github/workflows/validate.yml) checks pushes and pull requests. See [local checks and acceptance scenarios](tests/scenarios.md) to reproduce the checks or test diagram quality. Development dependencies stay outside the installable skill.
+The [validation workflow](.github/workflows/validate.yml) checks skill metadata, license files, local links, Terraform formatting and secrets. Use the [manual acceptance scenarios](tests/scenarios.md#manual-checks) to test installation and review generated diagrams against the examples.
 
 ## License
 
