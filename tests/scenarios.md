@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-The [Validate workflow](../.github/workflows/validate.yml) runs on pushes, pull requests and manual dispatch with read-only repository access. It checks skill metadata, matching license and notice files, local Markdown links, Terraform formatting and secrets in the checkout.
+The [Validate workflow](../.github/workflows/validate.yml) runs on pushes, pull requests and manual dispatch with read-only repository access. It checks catalog paths, plugin names and versions, skill metadata, matching license and notice files, local Markdown links, Terraform formatting and secrets in the checkout.
 
 To repeat the link, formatting and secret checks locally, run these commands from a clean checkout with Lychee, Terraform and Gitleaks installed.
 
@@ -20,9 +20,9 @@ Copy only the infrastructure inputs into a clean project. Run the corresponding 
 
 ## Installation boundary
 
-1. Start with a clean project for each assistant. Follow the [local CLI instructions](../docs/installation.md#skills-cli-from-a-local-checkout) with the repository root as the source.
-2. Verify that the installer finds `infra-architecture-skill` and that the installed directory matches [the package](../plugins/infra-architecture/skills/infra-architecture-skill/). Check that `LICENSE` and `NOTICE` match their repository copies.
-3. Check that the installer leaves out the repository README, examples, docs and tests. Resolve all local links in the installed Markdown using only files inside the installed directory.
+1. Run `claude plugin validate . --strict` and `claude plugin validate ./plugins/infra-architecture --strict` at the repository root. Follow the [local marketplace instructions](../docs/installation.md#test-a-local-marketplace) with clean profiles for Codex and Claude Code.
+2. Check that each host enables `infra-architecture@unaidevel` and discovers one skill named `infra-architecture:infra-architecture-skill`. Verify that the installed [plugin](../plugins/infra-architecture/) contains its own README, icon, both manifests and the complete skill. Exclude repository examples, docs, tests and workflows.
+3. In separate clean projects, repeat with the [standalone Skills CLI](../docs/installation.md#skills-cli-from-a-local-checkout). Compare the installed files to [the skill folder](../plugins/infra-architecture/skills/infra-architecture-skill/) including `LICENSE` and `NOTICE`. The unprefixed skill should be available. Check relative links within each installation.
 4. Copy just the [VPC input](../examples/simple-vpc/main.tf) into the working project and request the network view. Compare the result against the baseline below without exposing the example report to the assistant.
 
 ## Reproducible baseline
