@@ -1,0 +1,16 @@
+{
+  "name": "unaidevel",
+  "metadata": {
+    "description": "Tools for documenting infrastructure and reviewing architecture."
+  },
+  "owner": {
+    "name": "unaidevel"
+  },
+  "plugins": [
+    {
+      "name": "infra-architecture",
+      "source": "./plugins/infra-architecture",
+      "description": "Draw Mermaid architecture diagrams from infrastructure code with links to the source."
+    }
+  ]
+}
