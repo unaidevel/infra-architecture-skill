@@ -17,6 +17,8 @@ Keep raw Terraform addresses in the inventory. Use short human labels in the gra
 
 ## Shapes and palette
 
+For [architecture comparisons](architecture-diff.md#draw-the-change), retain the shapes and use change status for color. The palette below applies to single snapshots.
+
 | Category | Shape | Fill | Border |
 |---|---|---|---|
 | Network and routing | Rounded rectangle | `#DBEAFE` | `#1D4ED8` |

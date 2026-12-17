@@ -1,6 +1,6 @@
 # Choose the question before the diagram
 
-Use one inventory for all views. Keep node identities consistent across views, but change the included facts and arrow semantics to match the question.
+Use one inventory per snapshot for all views. Keep node identities consistent across views, but change the included facts and arrow semantics to match the question. For [architecture-diff](architecture-diff.md), compare two inventories using the same view semantics on both sides.
 
 | View | Question and minimum evidence | Display |
 |---|---|---|

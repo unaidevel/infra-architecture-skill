@@ -7,6 +7,7 @@ Use the project's root as the base for output. Keep paths relative and follow an
 | Request | Default delivery under `docs/architecture/` |
 |---|---|
 | General overview | `ARCHITECTURE.md` with embedded Mermaid, brief inventory, evidence, legend and gaps |
+| `architecture-diff` | `architecture-diff.md` using the [comparison template](../assets/templates/architecture-diff.md) and [comparison rules](architecture-diff.md) |
 | One named view other than overview | `<view>.md` with the requested diagram, relevant inventory and evidence |
 | Several named views | One Markdown file per requested view using the same naming rules |
 | Inventory only | `RESOURCE_INVENTORY.md` |
@@ -15,7 +16,7 @@ Use the project's root as the base for output. Keep paths relative and follow an
 | Inline only | Return requested content in chat without file writes |
 | `all` | The linked package below |
 
-Use the [architecture template](../assets/templates/architecture.md) for a single view or package index. Replace `{{fenced_mermaid_diagram}}` with a complete Mermaid code fence as shown in the [visual guide](mermaid-conventions.md). If a target is ambiguous, ask for the desired scope before writing. If file writing is unavailable, supply the Markdown inline and clearly indicate that no files were written.
+Use the [architecture template](../assets/templates/architecture.md) for a single snapshot view or package index. Replace `{{fenced_mermaid_diagram}}` with a complete Mermaid code fence as shown in the [visual guide](mermaid-conventions.md). If a target is ambiguous, ask for the desired scope before writing. If file writing is unavailable, supply the Markdown inline and clearly indicate that no files were written.
 
 ## Full package
 
