@@ -12,12 +12,15 @@
   "interface": {
     "displayName": "Infrastructure Architecture",
     "logo": "./assets/icon.svg",
-    "shortDescription": "Draw Mermaid diagrams from infrastructure code",
-    "longDescription": "Trace network paths, access boundaries and module dependencies in local infrastructure files. Generate Mermaid diagrams and Markdown reports with source references.",
+    "composerIcon": "./assets/icon.svg",
+    "shortDescription": "Map infrastructure changes",
+    "longDescription": "Draw Mermaid diagrams and trace network paths, access boundaries and module dependencies. Compare two local folders or Git snapshots to review changes in declared infrastructure. Reports cite configuration files and leave deployed behavior unverified.",
+    "capabilities": [],
     "developerName": "unaidevel",
     "category": "Developer Tools",
     "defaultPrompt": [
-      "Draw an architecture overview of my infrastructure and link each component to its source."
+      "Draw an architecture overview of my infrastructure and link each component to its source.",
+      "Compare my infrastructure against HEAD and show changed resources and connections inline."
     ]
   }
 }
