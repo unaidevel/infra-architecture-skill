@@ -1,7 +1,7 @@
 {
   "name": "infra-architecture",
-  "version": "0.1.0",
-  "description": "Draw Mermaid architecture diagrams from infrastructure code with links to the source.",
+  "version": "0.2.0",
+  "description": "Draw Mermaid diagrams from infrastructure code and compare architecture changes across Git revisions or folders.",
   "author": {
     "name": "unaidevel",
     "url": "https://github.com/unaidevel"

@@ -10,7 +10,7 @@
     {
       "name": "infra-architecture",
       "source": "./plugins/infra-architecture",
-      "description": "Draw Mermaid architecture diagrams from infrastructure code with links to the source."
+      "description": "Draw Mermaid diagrams from infrastructure code and compare architecture changes across Git revisions or folders."
     }
   ]
 }
