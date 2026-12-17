@@ -38,6 +38,7 @@ Each project includes Terraform inputs, a prompt for each assistant and a refere
 | [Kubernetes on EKS](examples/kubernetes-eks/README.md) | Can you link a Kubernetes route to a specific cluster? | [Cluster and workload](examples/kubernetes-eks/expected.md) |
 | [Multiple environments](examples/multi-environment/README.md) | Why does only production have an alarm? | [Root comparison](examples/multi-environment/expected.md) |
 | [Reusable modules](examples/reusable-modules/README.md) | Which alarm watches each queue? | [Module bindings](examples/reusable-modules/expected.md) |
+| [Architecture diff](examples/architecture-diff/README.md) | Did the listener port change or just its destination? | [Before and after](examples/architecture-diff/expected.md) |
 
 ## First run
 
@@ -67,6 +68,10 @@ Enter the matching prompt in chat. For project-only installs, see the [standalon
 Open `docs/architecture/ARCHITECTURE.md` in your project. Use [VS Code, GitHub or Mermaid Live](docs/viewing-diagrams.md) to see the rendered graph.
 
 For a specific environment, append its path, for example `network environments/prod`. Ask for `all` to generate the [full documentation package](docs/usage.md#full-package). Ask for “inline only” to preview the result without writing files.
+
+## Review infrastructure changes
+
+Replace `overview` in the prompt with `architecture-diff main inline only` to compare local `main` with your working files. The diagram labels added, modified and removed components and shows how their connections changed. For a comparison without Git, [try two sample folders](examples/architecture-diff/README.md). See the [comparison guide](docs/usage.md#compare-architecture-changes) for baseline selection and output options.
 
 ## What gets installed
 
