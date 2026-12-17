@@ -6,17 +6,12 @@
 
 The examples live in this repository and are separate from the installed skill. Open the [sample Terraform file](../examples/simple-vpc/main.tf) on GitHub or in a checkout, then save its contents as `demo/main.tf` in your working project. With a personal installation you can also open this repository and substitute `examples/simple-vpc` for `demo` below.
 
-In **Codex**, enter the following in chat.
+Choose your installation type and enter the prompt in chat.
 
-```text
-$infra-architecture-skill network demo
-```
-
-In **Claude Code**, enter this instead.
-
-```text
-/infra-architecture-skill network demo
-```
+| Installation | Codex | Claude Code |
+|---|---|---|
+| Marketplace | `$infra-architecture:infra-architecture-skill network demo` | `/infra-architecture:infra-architecture-skill network demo` |
+| Standalone | `$infra-architecture-skill network demo` | `/infra-architecture-skill network demo` |
 
 Open `docs/architecture/network.md` in your working project and [preview the diagram](viewing-diagrams.md). Compare it with the [example report](../examples/simple-vpc/expected.md). The layout and wording may vary. Check these three facts.
 
@@ -28,7 +23,7 @@ If your assistant lacks direct file readers, attach the sample or paste its text
 
 ## Use your own project
 
-Open the root of the infrastructure project. Choose a [view](diagram-types.md), then give a path, environment or service. Use `$infra-architecture-skill` in Codex and `/infra-architecture-skill` in Claude Code. The following examples show the rest of the prompt.
+Open the root of the infrastructure project. Use the same skill name as in the table above. Choose a [view](diagram-types.md), then give a path, environment or service. The following examples show the rest of the prompt.
 
 | Prompt after the skill name | Expected result |
 |---|---|
@@ -49,11 +44,7 @@ Unless you supply a destination, look under `docs/architecture/` in the target p
 
 ### Full package
 
-```text
-$infra-architecture-skill all environments/prod
-```
-
-For Claude Code, use `/infra-architecture-skill all environments/prod`. A typical output for a Terraform project with security evidence looks like this.
+Append `all environments/prod` to the [skill name for your installation](installation.md#verify-discovery). A typical output for a Terraform project with security evidence looks like this.
 
 ```text
 docs/architecture/
