@@ -38,6 +38,34 @@ Open the root of the infrastructure project. Use the same skill name as in the t
 
 Ask in your preferred language. Keep file paths and Terraform identifiers exact. For large repositories, specify the root to prevent ambiguity between development and production. A selected module without a caller describes a definition and may leave placement unresolved.
 
+## Compare architecture changes
+
+Use `architecture-diff` after the [skill name for your installation](installation.md#verify-discovery). For example, to review one environment in chat with the marketplace plugin, enter either prompt.
+
+**Codex**
+
+```text
+$infra-architecture:infra-architecture-skill architecture-diff main environments/prod inline only
+```
+
+**Claude Code**
+
+```text
+/infra-architecture:infra-architecture-skill architecture-diff main environments/prod inline only
+```
+
+| Request after the skill name | Comparison |
+|---|---|
+| `architecture-diff` | Local `HEAD` against current working files |
+| `architecture-diff main` | Local `main` against current working files, including commits on your branch |
+| `architecture-diff main environments/prod` | Only the selected root and its dependencies on each side |
+| `architecture-diff before/ after/` | Two directories in order, without Git |
+| `Show the committed architecture changes in this PR from main to HEAD` | Common ancestor of the two revisions against `HEAD`, excluding working edits |
+
+The working side includes tracked changes and eligible untracked configuration. Staged and unstaged edits to the same file count once using its current contents. A named ref uses the local snapshot. The skill never fetches a branch or switches your checkout. If your assistant lacks read-only Git access, supply [two folders](../examples/architecture-diff/README.md) or both sets of files.
+
+Open `docs/architecture/architecture-diff.md` for the diagram, resource and connection totals, source evidence and limitations. Ask for `inline only` to avoid writing a file, or request separate before and after panels. The comparison covers declarations. It cannot establish deployed changes or predict what Terraform will replace. A complete comparison with no architectural changes returns a summary without a diagram. The single-snapshot `all` mode skips comparisons.
+
 ## Where the files go
 
 Unless you supply a destination, look under `docs/architecture/` in the target project. The default overview is `ARCHITECTURE.md`. A single named view uses its name, such as `security.md` or `data-flow.md`. Multiple named views produce separate documents. Select `all` for an index and linked package.
