@@ -1,6 +1,5 @@
 .env
 /commits.md
-/tests/validation/node_modules/
 .terraform/
 *.tfstate
 *.tfstate.*
