@@ -41,20 +41,36 @@ Each project includes Terraform inputs, a prompt for each assistant and a refere
 
 ## First run
 
-1. **Install once.** Follow the [installation guide](docs/installation.md) for your assistant. The Skills CLI discovers the [installable skill](plugins/infra-architecture/skills/infra-architecture-skill/) in this repository. For a manual install, copy that folder.
-2. **Open your infrastructure project** in the assistant. Enter one of the prompts below in the assistant's chat.
-3. **Open `docs/architecture/ARCHITECTURE.md`** in your project. Use [VS Code, GitHub or Mermaid Live](docs/viewing-diagrams.md) to see the rendered graph.
+Install **once** from the `unaidevel` marketplace. Run the commands for your assistant in a terminal, then start a new session in your infrastructure project.
 
-| Assistant | Prompt |
-|---|---|
-| Codex CLI or IDE | `$infra-architecture-skill overview` |
-| Claude Code | `/infra-architecture-skill overview` |
+**Codex**
+
+```sh
+codex plugin marketplace add unaidevel/infra-architecture-skill
+codex plugin add infra-architecture@unaidevel
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add unaidevel/infra-architecture-skill
+claude plugin install infra-architecture@unaidevel
+```
+
+Enter the matching prompt in chat. For project-only installs, see the [standalone skill options](docs/installation.md#install-from-a-local-copy).
+
+| Assistant | Marketplace plugin | Standalone skill |
+|---|---|---|
+| Codex | `$infra-architecture:infra-architecture-skill overview` | `$infra-architecture-skill overview` |
+| Claude Code | `/infra-architecture:infra-architecture-skill overview` | `/infra-architecture-skill overview` |
+
+Open `docs/architecture/ARCHITECTURE.md` in your project. Use [VS Code, GitHub or Mermaid Live](docs/viewing-diagrams.md) to see the rendered graph.
 
 For a specific environment, append its path, for example `network environments/prod`. Ask for `all` to generate the [full documentation package](docs/usage.md#full-package). Ask for “inline only” to preview the result without writing files.
 
 ## What gets installed
 
-The [skill folder](plugins/infra-architecture/skills/infra-architecture-skill/) contains [SKILL.md](plugins/infra-architecture/skills/infra-architecture-skill/SKILL.md), agent metadata, reference guides, report templates and license notices. The [examples](examples/), [user guides](docs/) and [tests](tests/) stay in this repository. You can [try the VPC example](docs/usage.md#try-the-included-vpc) separately.
+Both marketplaces install the same [plugin](plugins/infra-architecture/) with one [skill](plugins/infra-architecture/skills/infra-architecture-skill/), two manifests, an icon and a short guide. A standalone install copies just the skill, including its references, templates and license notices. The [examples](examples/), [user guides](docs/) and [tests](tests/) stay outside the package. You can [try the VPC example](docs/usage.md#try-the-included-vpc) separately.
 
 ## What it reads
 
