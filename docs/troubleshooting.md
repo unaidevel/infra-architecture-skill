@@ -4,9 +4,10 @@
 
 ## The assistant cannot find the skill
 
-- Check the [installation path](installation.md#manual-installation) for the assistant and scope you chose. The final path must end in `infra-architecture-skill/SKILL.md`, preserving case.
-- Open a new session from the infrastructure project. For Codex CLI or IDE check `/skills` or the `$` menu. For Claude Code type `/infra-architecture-skill`.
-- If the installation includes only `SKILL.md`, restore the full [skill package](../plugins/infra-architecture/skills/infra-architecture-skill/), including `agents/`, `assets/` and `references/`. The examples, docs and tests are intentionally separate.
+- For a marketplace install, check `codex plugin list --marketplace unaidevel` or `claude plugin list` in a terminal. Look for an enabled `infra-architecture@unaidevel`. If it is missing, verify that you completed both [marketplace registration and plugin installation](installation.md#install-from-the-marketplace).
+- Start a new session from the infrastructure project. Use the [correct prompt](installation.md#verify-discovery) for your installation. Marketplace skills have the prefix `infra-architecture:`.
+- For a standalone install, check the [destination](installation.md#manual-installation). The final path must end in `infra-architecture-skill/SKILL.md`, preserving case.
+- If the installation includes only `SKILL.md`, restore the full [skill package](../plugins/infra-architecture/skills/infra-architecture-skill/), including `agents/`, `assets/` and `references/`.
 - If an installer reports that it found no skills, verify the source path and distinguish the project you are documenting from the directory containing the skill.
 
 ## The report is missing, empty or incomplete
