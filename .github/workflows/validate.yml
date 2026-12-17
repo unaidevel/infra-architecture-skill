@@ -30,16 +30,18 @@ jobs:
           tar -xzf gitleaks.tar.gz gitleaks
           ./gitleaks dir --redact --no-banner "$GITHUB_WORKSPACE"
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Check skill metadata and license files
+        run: |
+          skill=skills/infra-architecture-skill
+          yq --front-matter=extract -e '.name == "infra-architecture-skill" and (.description | length > 0)' "$skill/SKILL.md"
+          yq -e '.interface.default_prompt | contains("$infra-architecture-skill")' "$skill/agents/openai.yaml"
+          cmp LICENSE "$skill/LICENSE"
+          cmp NOTICE "$skill/NOTICE"
+
+      - name: Check local Markdown links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          node-version: '24'
-          package-manager-cache: false
-
-      - name: Install validation dependencies
-        run: npm ci --prefix tests/validation --ignore-scripts --no-audit --no-fund
-
-      - name: Check the package, documentation and example diagrams
-        run: npm test --prefix tests/validation
+          args: --offline --include-fragments --no-progress README.md 'docs/**/*.md' 'examples/**/*.md' 'skills/**/*.md' 'tests/**/*.md'
 
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
