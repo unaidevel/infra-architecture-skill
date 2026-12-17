@@ -6,7 +6,7 @@ How many subnets will the map create, and is a public website visible?
 
 ## Try it
 
-With the [skill installed](../../docs/installation.md), open the repository root and use one of the following prompts. This is a static documentation exercise. No deployment, initialization or AWS credentials are needed.
+Open the repository root with the [skill installed](../../docs/installation.md). No deployment, initialization or AWS credentials are needed. The prompts below use the standalone skill. For a marketplace install, add `infra-architecture:` immediately after `$` or `/` as shown in the [prompt guide](../../docs/installation.md#verify-discovery).
 
 ```text
 $infra-architecture-skill network examples/simple-vpc inline only
