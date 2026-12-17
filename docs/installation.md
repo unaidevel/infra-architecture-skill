@@ -6,12 +6,12 @@ Use **one** installation method. The assistant needs access to the project you w
 
 ## Install from a local copy
 
-The repository and the installable folder share the name `infra-architecture-skill`. In a checkout or extracted archive, the package is the **inner folder** at [skills/infra-architecture-skill/](../skills/infra-architecture-skill/). The [examples](../examples/), docs and tests stay outside the package.
+The repository and the installable folder share the name `infra-architecture-skill`. In a checkout or extracted archive, the package is the **inner folder** at [plugins/infra-architecture/skills/infra-architecture-skill/](../plugins/infra-architecture/skills/infra-architecture-skill/). The [examples](../examples/), docs and tests stay outside the package.
 
 ### Manual installation
 
 1. Choose one destination below. Project paths are relative to the infrastructure project. Personal paths use your home directory (`$HOME` in PowerShell, `~` on macOS and Linux).
-2. Create the destination directory. Copy the **contents** of [skills/infra-architecture-skill/](../skills/infra-architecture-skill/) into it. Keep [SKILL.md](../skills/infra-architecture-skill/SKILL.md), `agents/`, `assets/`, `references/`, `LICENSE` and `NOTICE` together.
+2. Create the destination directory. Copy the **contents** of [plugins/infra-architecture/skills/infra-architecture-skill/](../plugins/infra-architecture/skills/infra-architecture-skill/) into it. Keep [SKILL.md](../plugins/infra-architecture/skills/infra-architecture-skill/SKILL.md), `agents/`, `assets/`, `references/`, `LICENSE` and `NOTICE` together.
 3. Confirm that `SKILL.md` is directly inside the destination. For example, a Codex project install ends at `.agents/skills/infra-architecture-skill/SKILL.md`.
 
 | Assistant | This project | All your local projects |

@@ -41,7 +41,7 @@ Each project includes Terraform inputs, a prompt for each assistant and a refere
 
 ## First run
 
-1. **Install once.** Follow the [installation guide](docs/installation.md) for your assistant. The Skills CLI discovers the [installable skill](skills/infra-architecture-skill/) in this repository. For a manual install, copy that folder.
+1. **Install once.** Follow the [installation guide](docs/installation.md) for your assistant. The Skills CLI discovers the [installable skill](plugins/infra-architecture/skills/infra-architecture-skill/) in this repository. For a manual install, copy that folder.
 2. **Open your infrastructure project** in the assistant. Enter one of the prompts below in the assistant's chat.
 3. **Open `docs/architecture/ARCHITECTURE.md`** in your project. Use [VS Code, GitHub or Mermaid Live](docs/viewing-diagrams.md) to see the rendered graph.
 
@@ -54,7 +54,7 @@ For a specific environment, append its path, for example `network environments/p
 
 ## What gets installed
 
-The [skill folder](skills/infra-architecture-skill/) contains [SKILL.md](skills/infra-architecture-skill/SKILL.md), agent metadata, reference guides, report templates and license notices. The [examples](examples/), [user guides](docs/) and [tests](tests/) stay in this repository. You can [try the VPC example](docs/usage.md#try-the-included-vpc) separately.
+The [skill folder](plugins/infra-architecture/skills/infra-architecture-skill/) contains [SKILL.md](plugins/infra-architecture/skills/infra-architecture-skill/SKILL.md), agent metadata, reference guides, report templates and license notices. The [examples](examples/), [user guides](docs/) and [tests](tests/) stay in this repository. You can [try the VPC example](docs/usage.md#try-the-included-vpc) separately.
 
 ## What it reads
 

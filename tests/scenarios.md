@@ -7,7 +7,7 @@ The [Validate workflow](../.github/workflows/validate.yml) runs on pushes, pull 
 To repeat the link, formatting and secret checks locally, run these commands from a clean checkout with Lychee, Terraform and Gitleaks installed.
 
 ```sh
-lychee --offline --include-fragments --no-progress README.md 'docs/**/*.md' 'examples/**/*.md' 'skills/**/*.md' 'tests/**/*.md'
+lychee --offline --include-fragments --no-progress README.md 'docs/**/*.md' 'examples/**/*.md' 'plugins/**/*.md' 'tests/**/*.md'
 terraform fmt -check -diff -recursive examples
 gitleaks dir --redact --no-banner .
 ```
@@ -21,7 +21,7 @@ Copy only the infrastructure inputs into a clean project. Run the corresponding 
 ## Installation boundary
 
 1. Start with a clean project for each assistant. Follow the [local CLI instructions](../docs/installation.md#skills-cli-from-a-local-checkout) with the repository root as the source.
-2. Verify that the installer finds `infra-architecture-skill` and that the installed directory matches [the package](../skills/infra-architecture-skill/). Check that `LICENSE` and `NOTICE` match their repository copies.
+2. Verify that the installer finds `infra-architecture-skill` and that the installed directory matches [the package](../plugins/infra-architecture/skills/infra-architecture-skill/). Check that `LICENSE` and `NOTICE` match their repository copies.
 3. Check that the installer leaves out the repository README, examples, docs and tests. Resolve all local links in the installed Markdown using only files inside the installed directory.
 4. Copy just the [VPC input](../examples/simple-vpc/main.tf) into the working project and request the network view. Compare the result against the baseline below without exposing the example report to the assistant.
 
