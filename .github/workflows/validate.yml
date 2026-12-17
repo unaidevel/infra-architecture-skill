@@ -30,9 +30,13 @@ jobs:
           tar -xzf gitleaks.tar.gz gitleaks
           ./gitleaks dir --redact --no-banner "$GITHUB_WORKSPACE"
 
-      - name: Check skill metadata and license files
+      - name: Check plugin manifests, skill metadata and license files
         run: |
-          skill=plugins/infra-architecture/skills/infra-architecture-skill
+          plugin=./plugins/infra-architecture
+          skill="$plugin/skills/infra-architecture-skill"
+          jq -e --arg dir "$plugin" '.plugins[] | select(.name == "infra-architecture") | .source.path == $dir' .agents/plugins/marketplace.json
+          jq -e --arg dir "$plugin" '.plugins[] | select(.name == "infra-architecture") | .source == $dir' .claude-plugin/marketplace.json
+          jq -se 'all(.[]; .name == "infra-architecture") and (.[0].version == .[1].version)' "$plugin"/.{codex,claude}-plugin/plugin.json
           yq --front-matter=extract -e '.name == "infra-architecture-skill" and (.description | length > 0)' "$skill/SKILL.md"
           yq -e '.interface.default_prompt | contains("$infra-architecture-skill")' "$skill/agents/openai.yaml"
           cmp LICENSE "$skill/LICENSE"
