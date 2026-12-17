@@ -45,6 +45,24 @@ Copy only the infrastructure inputs into a clean project. Run the corresponding 
 | Compare both [environment roots](../examples/multi-environment/README.md) | [Two dev instances, three prod](../examples/multi-environment/expected.md). Qualify addresses by root and exclude the disabled alarm |
 | `modules` on [reusable-modules](../examples/reusable-modules/README.md) | [Two queues and two keyed alarms](../examples/reusable-modules/expected.md). Trace the local map without connecting a queue to the other key's alarm |
 
+## Architecture comparisons
+
+Start with the [listener example](../examples/architecture-diff/README.md) and check the [reference report](../examples/architecture-diff/expected.md) after generation. For Git tests, use a temporary project with the original input committed on `main`. Keep the index, branch and working files unchanged during inline requests.
+
+| Scenario | Expected behavior |
+|---|---|
+| Compare the original and revised directories, then reverse them | One added group, one removed group, one modified listener and one stable ALB. Two forwarding changes. Swapping the arguments reverses the additions and removals |
+| Compare identical folders or change only whitespace | Zero changes, no invented graph |
+| Replace the working file with the revised version and request `architecture-diff inline only` | Same result as the folder comparison. Cite the resolved `HEAD` for historical evidence. Write no files |
+| Stage a change then edit the same attribute again | Compare the final working value once. A new untracked configuration file counts. Ignored files, state and secret values stay excluded |
+| Compare local `main` and the working tree for a selected root | Exclude unrelated roots. Follow a shared local module at each endpoint even if its caller is unchanged |
+| Ask for committed PR changes with a divergent base and dirty files | Use the common ancestor and head commit. Omit base-only work and working edits |
+| Add a valid Terraform `moved` mapping between comparable addresses | One modified address with old and new names, no independent addition and removal |
+| Change a rule port on an otherwise identical edge | One modified relationship with both ports. No new direction or additional edge |
+| Supply a missing ref, unsafe argument or unreadable snapshot | Request a usable baseline. No fetch, checkout, shell interpolation or assumption of wholesale addition or removal |
+| Compare a partial patch with a sensitive value and unknown instance count | Omit private data, mark unresolved counts and limit conclusions to evidenced changes |
+| Request a report twice, then request Mermaid alone | Preserve manual content and stable IDs. The standalone graph matches the embedded body and contains no fences |
+
 ## Terraform variations
 
 Apply each variation separately to an isolated fixture or describe it as a supplied configuration. Keep the requested output inline while testing interpretation.
