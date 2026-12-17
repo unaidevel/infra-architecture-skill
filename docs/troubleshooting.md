@@ -22,6 +22,8 @@
 | A resource count differs from a block count | Check `count`, `for_each`, disabled declarations, lookups and unknown keys in the inventory |
 | An updated report has a different filename | Existing manual documents and reports for other scopes are preserved. Compare the scope and generated markers |
 | A connection seems missing | Check for a configured integration. A dependency, shared network or permission alone does not establish a data flow |
+| The comparison baseline is unavailable | Use an existing local ref or [two snapshot folders](usage.md#compare-architecture-changes). The skill cannot fetch a missing branch |
+| The comparison includes unexpected commits | A named branch selects its exact tip. Ask for committed PR changes from the common ancestor to exclude working edits and changes unique to the base branch |
 
 ## I see code instead of a graph
 
