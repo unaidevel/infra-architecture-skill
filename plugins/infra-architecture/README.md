@@ -15,4 +15,6 @@ Open your infrastructure project in a new session. Try one of these prompts.
 
 Replace `overview` with `network environments/prod inline only` to see a network diagram in chat. Otherwise, open `docs/architecture/ARCHITECTURE.md` in your project to preview the overview.
 
+To review changes, replace `overview` with `architecture-diff main inline only`. This compares local `main` to the current working files using read-only Git access. Use `architecture-diff before/ after/` for two directories without Git. The default comparison report goes to `docs/architecture/architecture-diff.md`. It covers declared resources and connections, without predicting deployment actions.
+
 See the [installation guide](https://github.com/unaidevel/infra-architecture-skill/blob/main/docs/installation.md), [license](skills/infra-architecture-skill/LICENSE) and [attribution](skills/infra-architecture-skill/NOTICE).
